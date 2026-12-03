@@ -248,6 +248,14 @@ One thing that happened by accident: once I typed `dshutdown` and it said "unkno
 
 ---
 
+## References
+
+- Helin, E. and Renberg, A. (2015) *The little book about OS development*. Available from Blackboard. (chapters 2, 3, 4 and 6)
+- OSDev Wiki, *8259 PIC*, https://wiki.osdev.org/8259_PIC (for pic_remap).
+- OSDev Wiki, *Interrupt Descriptor Table*, https://wiki.osdev.org/Interrupt_Descriptor_Table
+- OSDev Wiki, *Text Mode Cursor*, https://wiki.osdev.org/Text_Mode_Cursor
+- QEMU documentation, https://www.qemu.org/docs/master/ (for the shutdown port and curses mode).
+
 ## Who I worked with / AI
 
 I didn't work with anyone else. I used Claude (AI) to help me understand the book chapters (multiboot, the stack, the PIC and the IDT) and to help write and debug the code. I built it and tested it myself on csctcloud.
