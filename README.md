@@ -51,6 +51,8 @@ loader:
 
 There's no C library or `main` like in worksheet 1, so it gets linked with `ld` and the linker script `link.ld`, which puts the code at 1MB (0x00100000) because the memory below that is used by GRUB, the BIOS and memory mapped I/O. `ENTRY(loader)` says where execution starts.
 
+On csctcloud `ld` gave a warning "missing .note.GNU-stack section implies executable stack" (same as in worksheet 1), so I added `-z noexecstack` to the ld flags.
+
 The Makefile builds `kernel.elf`, copies it into `iso/boot/`, copies `stage2_eltorito` from `/opt/os` into `iso/boot/grub/`, and then makes `os.iso` with genisoimage. `menu.lst` tells grub where the kernel is.
 
 To test it I ran `make run`, quit it, and searched the log:

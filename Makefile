@@ -14,7 +14,7 @@ OBJECTS = source/loader.o \
 CC = gcc
 CFLAGS = -Idrivers -Isource -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
          -fno-pie -ffreestanding -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
-LDFLAGS = -T ./source/link.ld -melf_i386
+LDFLAGS = -T ./source/link.ld -melf_i386 -z noexecstack
 AS = nasm
 ASFLAGS = -f elf
 
