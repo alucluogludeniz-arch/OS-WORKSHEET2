@@ -94,9 +94,9 @@ My two extra C functions are `max_of_three(a, b, c)` and `factorial(n)` in `kmai
 
 | function | expected | got |
 |---|---|---|
-| sum_of_three(1, 2, 3) (called from asm) | 6 | |
-| max_of_three(4, 9, 2) | 9 | |
-| factorial(5) | 120 | |
+| sum_of_three(1, 2, 3) (called from asm) | 6 | 6 |
+| max_of_three(4, 9, 2) | 9 | 9 |
+| factorial(5) | 120 | 120 |
 
 The C files are compiled with `-nostdlib -nostdinc -fno-builtin -ffreestanding` because there is no standard library in our OS, and `-fno-pie` so the code doesn't try to use position independent stuff that needs a loader.
 
@@ -142,6 +142,8 @@ When the text gets to the bottom it scrolls up instead of going off the screen. 
 The test is in `framebuffer_test()` in kmain.c: a title with a blue background, text moved to x=55 with `fb_move`, different colours, and numbers.
 
 ![framebuffer test](screenshots/task3_framebuffer.png)
+
+Everything came out where it should: the yellow text is at x=55 on the top row, the colours are right, -42 prints with the minus, and 0xCAFEBABE comes out correctly in hex. The cursor is after the prompt, so the cursor code with the I/O ports works too.
 
 ---
 
@@ -227,15 +229,22 @@ Tests:
 
 | typed | expected | got |
 |---|---|---|
-| `help` | list of commands | |
-| `echo hello world` | hello world | |
-| `version` | the version | |
-| `colour red` then `echo hi` | hi in red | |
-| `abc` | unknown command: abc | |
-| empty line (just enter) | nothing, new prompt | |
-| backspace on an empty line | prompt not deleted | |
-| `clear` | screen cleared | |
-| `shutdown` | qemu closes | |
+| `help` | list of commands | ✔ |
+| `echo hello world` | hello world | ✔ |
+| `version` | the version | ✔ |
+| `colour red` then `echo hi` | hi in red | ✔ |
+| `abc` | unknown command: abc | ✔ |
+| `hellp`, 2 backspaces, `lo` | unknown command: hello (so backspace really removed the chars from the buffer too) | ✔ |
+| empty line (just enter) | nothing, new prompt | ✔ |
+| backspace 6 times on `888` | 888 deleted but the prompt stays | ✔ |
+| `clear` | screen cleared, prompt at the top | ✔ |
+| `shutdown` | qemu closes | ✔ qemu closed and I was back at the csctcloud prompt |
+
+The screen also scrolled up properly when the commands got to the bottom (in the screenshot the title has scrolled off the top).
+
+One thing that happened by accident: once I typed `dshutdown` and it said "unknown command: dshutdown", which is right, it only matches the exact name.
+
+![clear](screenshots/terminal_clear.png)
 
 ---
 
